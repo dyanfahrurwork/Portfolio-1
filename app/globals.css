@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-sora), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-pixel: var(--font-pixel), monospace;
+  --font-mono: var(--font-mono), monospace;
+}
+
+@layer base {
+  html {
+    background-color: #060a17;
+    color: #eef1fa;
+  }
+}
+
+/* Retro 8-bit game pixel cursor (desktop only) */
+@media (hover: hover) and (pointer: fine) {
+  html,
+  body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23060a17' d='M0 0h2v1h1v1h1v1h1v1h1v1h1v1h1v1h-3v2h1v2h-2v-2H4v-1H3v1H1v-1H0V0z'/%3E%3Cpath fill='%23ffffff' d='M1 1h1v1h1v1h1v1h1v1h1v1h1v1H4v1H3v1H2v-1H1V1z'/%3E%3Cpath fill='%23f5b82e' d='M2 2h1v1H2V2zm1 1h1v1H3V3z'/%3E%3C/svg%3E") 2 2, auto;
+  }
+
+  a,
+  button,
+  [role='button'],
+  .cursor-pointer {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 13 13' shape-rendering='crispEdges'%3E%3Cpath fill='%23060a17' d='M4 0h3v4h1V3h2v1h1v1h2v4h-1v2h-1v2H4v-2H3v-1H2V9H1V6h2v1h1V0z'/%3E%3Cpath fill='%23f5b82e' d='M5 1h1v5h1V4h1v2h1V5h1v2h1V6h1v3h-1v2h-1v1H5v-1H4v-1H3V8H2V7h2v1h1V1z'/%3E%3Cpath fill='%23fef08a' d='M5 1h1v3H5V1zm2 4h1v2H7V5z'/%3E%3C/svg%3E") 8 2, pointer !important;
+  }
+}
+
+/* Retro CRT scanlines for the arcade loading screen */
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* 3D pixel title shadow matching mnabielworks.com */
+.pixel-shadow-red {
+  text-shadow: 0 5px 0 #7f1d1d, 0 8px 20px rgba(239, 68, 68, 0.35);
+}
+
+.pixel-shadow-white {
+  text-shadow: 0 5px 0 #991b1b, 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.pixel-shadow-gold {
+  text-shadow: 0 3px 0 #78350f;
+}
+
+@keyframes orbFloat {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.02);
+  }
+}
+
+@keyframes orbCharge {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(-3px, 2px) scale(1.06);
+  }
+  50% {
+    transform: translate(3px, -2px) scale(1.1);
+  }
+  75% {
+    transform: translate(-2px, -3px) scale(1.08);
+  }
+  100% {
+    transform: translate(2px, 2px) scale(1.14);
+  }
+}
+
+@keyframes pressStartPulse {
+  0%, 100% {
+    opacity: 1;
+    text-shadow: 0 0 10px rgba(245, 184, 46, 0.9), 0 0 24px rgba(255, 90, 38, 0.65);
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.32;
+    text-shadow: 0 0 2px rgba(245, 184, 46, 0.2);
+    transform: scale(0.98);
+  }
+}
+
+.animate-orb-float {
+  animation: orbFloat 3.2s ease-in-out infinite;
+}
+
+.animate-orb-charge {
+  animation: orbCharge 0.14s linear infinite;
+}
+
+.animate-press-start {
+  animation: pressStartPulse 1.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orb-float,
+  .animate-orb-charge,
+  .animate-press-start {
+    animation: none;
+  }
+}
