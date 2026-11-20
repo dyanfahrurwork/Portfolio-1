@@ -51,11 +51,11 @@ export default function Header({ lang, onChangeLang }: HeaderProps) {
               D
             </span>
           </span>
-          <span className="flex flex-col leading-tight">
-            <span className="text-sm font-bold tracking-wide text-white uppercase">
+          <span className="flex flex-col leading-tight min-w-0">
+            <span className="text-xs sm:text-sm font-bold tracking-wide text-white uppercase truncate">
               Dyan Fahrur Rozie
             </span>
-            <span className="text-[10px] font-medium tracking-[0.2em] text-[#94a3b8] uppercase">
+            <span className="text-[9px] sm:text-[10px] font-medium tracking-[0.16em] sm:tracking-[0.2em] text-[#94a3b8] uppercase truncate">
               Digital Marketing
             </span>
           </span>
@@ -69,7 +69,7 @@ export default function Header({ lang, onChangeLang }: HeaderProps) {
               href={item.href}
               target={item.external ? '_blank' : undefined}
               rel={item.external ? 'noopener noreferrer' : undefined}
-              className="text-xs font-medium uppercase tracking-[0.14em] text-[#94a3b8] hover:text-white transition-colors whitespace-nowrap shrink-0"
+              className="min-h-[44px] inline-flex items-center text-xs font-medium uppercase tracking-[0.14em] text-[#94a3b8] hover:text-white transition-colors whitespace-nowrap shrink-0"
             >
               {item.label}
             </a>
@@ -77,10 +77,10 @@ export default function Header({ lang, onChangeLang }: HeaderProps) {
         </nav>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <a
             href="#contact"
-            className="hidden sm:inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#ff5a26] to-[#ff7a1a] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-[0_8px_24px_rgba(255,90,38,0.3)] hover:brightness-110 transition-all whitespace-nowrap shrink-0"
+            className="hidden sm:inline-flex min-h-[44px] items-center justify-center rounded-xl bg-gradient-to-r from-[#ff5a26] to-[#ff7a1a] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-[0_8px_24px_rgba(255,90,38,0.3)] hover:brightness-110 transition-all whitespace-nowrap shrink-0"
           >
             {t.collab}
           </a>
@@ -94,7 +94,7 @@ export default function Header({ lang, onChangeLang }: HeaderProps) {
               type="button"
               onClick={() => onChangeLang('id')}
               aria-pressed={lang === 'id'}
-              className={`rounded-md px-2.5 py-1.5 text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
+              className={`min-h-[40px] sm:min-h-[36px] min-w-[36px] rounded-md px-2.5 py-1.5 text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
                 lang === 'id'
                   ? 'bg-white text-[#060a17]'
                   : 'text-[#94a3b8] hover:text-white'
@@ -106,7 +106,7 @@ export default function Header({ lang, onChangeLang }: HeaderProps) {
               type="button"
               onClick={() => onChangeLang('en')}
               aria-pressed={lang === 'en'}
-              className={`rounded-md px-2.5 py-1.5 text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
+              className={`min-h-[40px] sm:min-h-[36px] min-w-[36px] rounded-md px-2.5 py-1.5 text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
                 lang === 'en'
                   ? 'bg-white text-[#060a17]'
                   : 'text-[#94a3b8] hover:text-white'
@@ -121,7 +121,7 @@ export default function Header({ lang, onChangeLang }: HeaderProps) {
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-[#0d1326] text-[#cbd5e1] hover:text-white cursor-pointer"
+            className="inline-flex lg:hidden h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-[#0d1326] text-[#cbd5e1] hover:text-white cursor-pointer"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -131,7 +131,7 @@ export default function Header({ lang, onChangeLang }: HeaderProps) {
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="lg:hidden border-t border-white/[0.07] bg-[#080d1e] px-4 py-4">
-          <nav aria-label="Mobile" className="flex flex-col gap-2">
+          <nav aria-label="Mobile" className="flex flex-col gap-1.5">
             {navItems.map((item) => (
               <a
                 key={item.label}
@@ -139,7 +139,7 @@ export default function Header({ lang, onChangeLang }: HeaderProps) {
                 target={item.external ? '_blank' : undefined}
                 rel={item.external ? 'noopener noreferrer' : undefined}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#cbd5e1] hover:bg-white/5 hover:text-white"
+                className="min-h-[44px] flex items-center rounded-lg px-3 py-2.5 text-sm font-medium text-[#cbd5e1] hover:bg-white/5 hover:text-white"
               >
                 {item.label}
               </a>
@@ -147,7 +147,7 @@ export default function Header({ lang, onChangeLang }: HeaderProps) {
             <a
               href="#contact"
               onClick={() => setMobileOpen(false)}
-              className="mt-2 inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#ff5a26] to-[#ff7a1a] px-4 py-3 text-xs font-bold uppercase tracking-wider text-white"
+              className="mt-2 min-h-[44px] inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#ff5a26] to-[#ff7a1a] px-4 py-3 text-xs font-bold uppercase tracking-wider text-white"
             >
               {t.collab}
             </a>

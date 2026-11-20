@@ -264,7 +264,7 @@ export default function ResultsAndWork({ lang }: ResultsAndWorkProps) {
                     <button
                       type="button"
                       onClick={() => setSelectedResult(card)}
-                      className={`font-semibold uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap ${style.link}`}
+                      className={`min-h-[44px] inline-flex items-center font-semibold uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap ${style.link}`}
                     >
                       {t.results.viewProof}
                     </button>
@@ -346,7 +346,7 @@ export default function ResultsAndWork({ lang }: ResultsAndWorkProps) {
                     setShowAllWork(false);
                   }}
                   aria-pressed={active}
-                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`min-h-[44px] inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                     active
                       ? 'bg-[#ff5a26] text-white'
                       : 'border border-white/10 bg-[#0d1326] text-[#94a3b8] hover:text-white'

@@ -21,43 +21,43 @@ export default function HeroSection({ lang }: HeroSectionProps) {
   ];
 
   return (
-    <section id="home" className="relative pt-12 pb-16 sm:pt-16 sm:pb-20">
+    <section id="home" className="relative overflow-x-clip pt-10 pb-14 sm:pt-16 sm:pb-20">
       {/* Subtle top atmospheric glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[780px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,_rgba(255,90,38,0.12),_rgba(59,130,246,0.06)_45%,_transparent_75%)] blur-2xl"
+        className="pointer-events-none absolute -top-24 left-1/2 h-[360px] w-full max-w-[780px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,_rgba(255,90,38,0.12),_rgba(59,130,246,0.06)_45%,_transparent_75%)] blur-2xl"
       />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12">
           {/* Left Copy */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7"
+            className="lg:col-span-7 min-w-0"
           >
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#ff7a1a]">
               {t.status}
             </p>
 
-            <h1 className="mt-4 text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.1] text-white text-balance">
+            <h1 className="mt-4 text-[clamp(1.75rem,6.5vw,3.25rem)] font-extrabold tracking-tight leading-[1.12] text-white text-balance">
               {t.titleStart}
               <span className="bg-gradient-to-r from-[#ff5a26] via-[#ff8a2b] to-[#f5b82e] bg-clip-text text-transparent">
                 {t.titleHighlight}
               </span>
             </h1>
 
-            <p className="mt-6 max-w-2xl text-sm sm:text-base leading-relaxed text-[#94a3b8]">
+            <p className="mt-5 sm:mt-6 max-w-2xl text-sm sm:text-base leading-relaxed text-[#94a3b8]">
               {t.bio}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
               <a
                 href={CONTACT.cvUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#ff5a26] to-[#ff7a1a] px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(255,90,38,0.3)] hover:brightness-110 transition-all whitespace-nowrap"
+                className="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ff5a26] to-[#ff7a1a] px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(255,90,38,0.3)] hover:brightness-110 transition-all whitespace-nowrap"
               >
                 <FileText className="h-4 w-4" />
                 {t.ctaCv}
@@ -65,7 +65,7 @@ export default function HeroSection({ lang }: HeroSectionProps) {
 
               <a
                 href="#work"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#0d1326] px-5 py-3 text-sm font-semibold text-white hover:border-white/30 hover:bg-[#131b35] transition-all whitespace-nowrap"
+                className="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#0d1326] px-5 py-3 text-sm font-semibold text-white hover:border-white/30 hover:bg-[#131b35] transition-all whitespace-nowrap"
               >
                 {t.ctaWork}
                 <ArrowUpRight className="h-4 w-4 text-[#94a3b8]" />
@@ -75,7 +75,7 @@ export default function HeroSection({ lang }: HeroSectionProps) {
                 href={CONTACT.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#22c55e]/30 bg-[#22c55e]/10 px-5 py-3 text-sm font-semibold text-[#4ade80] hover:bg-[#22c55e]/20 transition-all whitespace-nowrap"
+                className="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-[#22c55e]/30 bg-[#22c55e]/10 px-5 py-3 text-sm font-semibold text-[#4ade80] hover:bg-[#22c55e]/20 transition-all whitespace-nowrap"
               >
                 <MessageCircle className="h-4 w-4" />
                 {t.ctaWa}

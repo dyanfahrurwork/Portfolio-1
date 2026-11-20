@@ -184,12 +184,12 @@ export default function ExperienceAndContact({
                 </a>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                 <a
                   href={CONTACT.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#ff5a26] to-[#ff7a1a] px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(255,90,38,0.3)] hover:brightness-110 transition-all whitespace-nowrap"
+                  className="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ff5a26] to-[#ff7a1a] px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(255,90,38,0.3)] hover:brightness-110 transition-all whitespace-nowrap"
                 >
                   <MessageCircle className="h-4 w-4" />
                   {t.contact.ctaWa}
@@ -197,7 +197,7 @@ export default function ExperienceAndContact({
 
                 <a
                   href={`mailto:${CONTACT.email}`}
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#0d1326] px-5 py-3 text-sm font-semibold text-white hover:border-white/30 transition-colors whitespace-nowrap"
+                  className="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#0d1326] px-5 py-3 text-sm font-semibold text-white hover:border-white/30 transition-colors whitespace-nowrap"
                 >
                   <Mail className="h-4 w-4" />
                   {t.contact.ctaEmail}
@@ -207,7 +207,7 @@ export default function ExperienceAndContact({
                   href={CONTACT.canvaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#0d1326] px-5 py-3 text-sm font-semibold text-[#cbd5e1] hover:text-white transition-colors whitespace-nowrap"
+                  className="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#0d1326] px-5 py-3 text-sm font-semibold text-[#cbd5e1] hover:text-white transition-colors whitespace-nowrap"
                 >
                   <ExternalLink className="h-4 w-4" />
                   {t.contact.ctaCanva}

@@ -483,24 +483,24 @@ export default function LoadingScreen({
           <div className="crt-scanlines pointer-events-none absolute inset-0" />
 
           {/* Main Arcade Content */}
-          <div className="relative z-20 flex w-full max-w-2xl flex-col items-center text-center">
+          <div className="relative z-20 flex w-full max-w-2xl flex-col items-center text-center px-2">
             {/* Pixel Title */}
-            <h1 className="font-[family-name:var(--font-pixel)] text-3xl sm:text-5xl md:text-6xl tracking-wider leading-tight">
+            <h1 className="font-[family-name:var(--font-pixel)] text-[clamp(1.25rem,6.5vw,3.5rem)] tracking-wider leading-tight break-words max-w-full">
               <span className="text-[#ef4444] pixel-shadow-red">D</span>{' '}
               <span className="text-white pixel-shadow-white">FAHRUR</span>{' '}
               <span className="text-white pixel-shadow-white">R</span>
             </h1>
 
-            <p className="mt-4 font-[family-name:var(--font-pixel)] text-xs sm:text-base text-[#f5b82e] pixel-shadow-gold tracking-widest">
+            <p className="mt-3 sm:mt-4 font-[family-name:var(--font-pixel)] text-[clamp(0.65rem,2.8vw,1rem)] text-[#f5b82e] pixel-shadow-gold tracking-widest">
               PORTFOLIO 2026
             </p>
 
-            <p className="mt-3 font-[family-name:var(--font-pixel)] text-[9px] sm:text-xs text-[#cbd5e1] tracking-[0.22em]">
+            <p className="mt-2.5 sm:mt-3 font-[family-name:var(--font-pixel)] text-[clamp(0.5rem,2.2vw,0.75rem)] text-[#cbd5e1] tracking-[0.16em] sm:tracking-[0.22em]">
               DIGITAL MARKETING SPECIALIST
             </p>
 
             {/* 10-block arcade accent bar */}
-            <div className="mt-5 flex items-center gap-1.5" aria-hidden="true">
+            <div className="mt-4 sm:mt-5 flex items-center gap-1.5" aria-hidden="true">
               {blocks.map((color, idx) => (
                 <span
                   key={idx}
@@ -516,7 +516,7 @@ export default function LoadingScreen({
             </div>
 
             {/* Central Interactive Core Orb */}
-            <div className="relative my-8 flex h-44 w-44 items-center justify-center">
+            <div className="relative my-5 sm:my-8 flex h-36 w-36 sm:h-44 sm:w-44 items-center justify-center">
               {/* Outer energy glow */}
               <div
                 className={`absolute inset-0 rounded-full transition-all duration-300 ${
@@ -532,7 +532,7 @@ export default function LoadingScreen({
                 type="button"
                 onClick={() => startSequence(selectedLang)}
                 aria-label="Start portfolio"
-                className={`relative flex h-36 w-36 items-center justify-center overflow-hidden rounded-full border-2 transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f5b82e] ${
+                className={`relative flex h-32 w-32 sm:h-36 sm:w-36 items-center justify-center overflow-hidden rounded-full border-2 transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f5b82e] ${
                   phase === 'burst'
                     ? 'scale-115 border-[#f5b82e] bg-[radial-gradient(circle_at_35%_30%,_#ff7a1a,_#dc2626_65%,_#450a0a)] shadow-[0_0_50px_rgba(255,90,38,0.85)]'
                     : phase === 'charging'
@@ -562,7 +562,7 @@ export default function LoadingScreen({
                 <span className="pointer-events-none absolute left-6 top-5 z-[6] h-5 w-10 -rotate-25 rounded-full bg-white/18 blur-[1px]" />
                 {/* Center flame emblem */}
                 <Flame
-                  className={`relative z-10 h-14 w-14 transition-colors duration-300 ${
+                  className={`relative z-10 h-12 w-12 sm:h-14 sm:w-14 transition-colors duration-300 ${
                     phase === 'burst'
                       ? 'text-[#fef08a] drop-shadow-[0_0_16px_rgba(254,240,138,0.95)]'
                       : phase === 'charging'
@@ -576,16 +576,16 @@ export default function LoadingScreen({
 
             {/* Language Selector or Charging Bar */}
             {phase === 'idle' ? (
-              <div className="flex flex-col items-center">
+              <div className="flex w-full flex-col items-center">
                 <p className="font-[family-name:var(--font-pixel)] text-[10px] text-[#94a3b8] tracking-[0.2em]">
                   LANGUAGE · BAHASA
                 </p>
 
-                <div className="mt-4 flex items-center gap-3 relative z-20">
+                <div className="mt-4 flex w-full max-w-[240px] flex-col sm:w-auto sm:max-w-none sm:flex-row items-stretch sm:items-center justify-center gap-3 relative z-20">
                   <button
                     type="button"
                     onClick={() => startSequence('id')}
-                    className={`font-[family-name:var(--font-pixel)] px-4 py-2.5 text-[10px] sm:text-xs border-2 transition-all cursor-pointer whitespace-nowrap touch-manipulation ${
+                    className={`font-[family-name:var(--font-pixel)] min-h-[44px] px-5 py-3 text-[10px] sm:text-xs border-2 transition-all cursor-pointer whitespace-nowrap touch-manipulation flex items-center justify-center ${
                       selectedLang === 'id'
                         ? 'border-[#f5b82e] bg-[#1e293b]/90 text-[#f5b82e] shadow-[0_0_16px_rgba(245,184,46,0.25)]'
                         : 'border-[#334155] bg-[#0f172a]/70 text-[#cbd5e1] hover:border-[#f5b82e] hover:text-[#f5b82e]'
@@ -596,7 +596,7 @@ export default function LoadingScreen({
                   <button
                     type="button"
                     onClick={() => startSequence('en')}
-                    className={`font-[family-name:var(--font-pixel)] px-4 py-2.5 text-[10px] sm:text-xs border-2 transition-all cursor-pointer whitespace-nowrap touch-manipulation ${
+                    className={`font-[family-name:var(--font-pixel)] min-h-[44px] px-5 py-3 text-[10px] sm:text-xs border-2 transition-all cursor-pointer whitespace-nowrap touch-manipulation flex items-center justify-center ${
                       selectedLang === 'en'
                         ? 'border-[#f5b82e] bg-[#1e293b]/90 text-[#f5b82e] shadow-[0_0_16px_rgba(245,184,46,0.25)]'
                         : 'border-[#334155] bg-[#0f172a]/70 text-[#cbd5e1] hover:border-[#f5b82e] hover:text-[#f5b82e]'
@@ -609,12 +609,12 @@ export default function LoadingScreen({
                 <button
                   type="button"
                   onClick={() => startSequence(selectedLang)}
-                  className="mt-7 font-[family-name:var(--font-pixel)] text-xs sm:text-sm text-[#f5b82e] tracking-widest hover:text-white transition-colors cursor-pointer animate-press-start"
+                  className="mt-5 sm:mt-7 min-h-[44px] px-4 inline-flex items-center justify-center font-[family-name:var(--font-pixel)] text-xs sm:text-sm text-[#f5b82e] tracking-widest hover:text-white transition-colors cursor-pointer animate-press-start"
                 >
                   ▲ PRESS START ▲
                 </button>
 
-                <p className="mt-3 font-[family-name:var(--font-pixel)] text-[8px] sm:text-[9px] leading-relaxed text-[#64748b] max-w-md">
+                <p className="mt-2 sm:mt-3 font-[family-name:var(--font-pixel)] text-[8px] sm:text-[9px] leading-relaxed text-[#64748b] max-w-xs sm:max-w-md px-2">
                   PILIH BAHASA UNTUK MEMBUKA PORTOFOLIO · ATAU TEKAN ENTER
                   <br />
                   CHOOSE A LANGUAGE TO OPEN THE PORTFOLIO · OR PRESS ENTER
@@ -697,7 +697,7 @@ export default function LoadingScreen({
           <button
             type="button"
             onClick={() => onComplete(selectedLang)}
-            className="fixed bottom-5 right-5 z-20 font-[family-name:var(--font-pixel)] border border-[#334155] bg-[#0d1326]/90 px-3.5 py-2 text-[10px] text-[#cbd5e1] hover:border-[#f5b82e] hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+            className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-20 min-h-[44px] inline-flex items-center justify-center font-[family-name:var(--font-pixel)] border border-[#334155] bg-[#0d1326]/90 px-4 py-2 text-[10px] text-[#cbd5e1] hover:border-[#f5b82e] hover:text-white transition-colors cursor-pointer whitespace-nowrap"
           >
             SKIP ▸
           </button>
