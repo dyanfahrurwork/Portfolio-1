@@ -8,7 +8,7 @@ export interface BrandItem {
   sector: string;
   accent: string;
   monogram: string;
-  domain: string;
+  domain?: string;
   logoSrc?: string;
 }
 
@@ -25,6 +25,8 @@ export interface ResultCard {
     label: Record<Lang, string>;
   }[];
   period: string;
+  proofImage?: string;
+  proofCaption?: Record<Lang, string>;
   proof: {
     goal: Record<Lang, string>;
     actions: Record<Lang, string[]>;
@@ -42,6 +44,8 @@ export interface WorkItem {
   title: Record<Lang, string>;
   summary: Record<Lang, string>;
   highlight: string;
+  proofImage?: string;
+  proofCaption?: Record<Lang, string>;
   goal: Record<Lang, string>;
   actions: Record<Lang, string[]>;
   results: string[];
@@ -110,6 +114,15 @@ export const BRANDS: BrandItem[] = [
   { id: 'puriorchard', name: 'Puri Orchard', sector: 'Property', accent: '#0ea5e9', monogram: 'PO', domain: 'puriorchard.com', logoSrc: '/assets/aistudio/image_995b1d53.png' },
   { id: 'bakmigm', name: 'Bakmi GM', sector: 'F&B Retail', accent: '#f43f5e', monogram: 'BGM', domain: 'bakmigm.com' },
   { id: 'swatch', name: 'Swatch', sector: 'Watches CPAS', accent: '#e11d48', monogram: 'SC', domain: 'swatch.com' },
+  { id: 'twcdental', name: 'TWC Dental Clinic', sector: 'Healthcare SEM', accent: '#0ea5e9', monogram: 'TWC' },
+  { id: 'alliancedental', name: 'Alliance Dental Surgery', sector: 'Dental SG Ads', accent: '#0284c7', monogram: 'ADS', domain: 'alliancedentalsurgery.com' },
+  { id: 'wellnessdental', name: 'Wellness Dental Studio', sector: 'Dental SG Ads', accent: '#14b8a6', monogram: 'WDS' },
+  { id: 'zee', name: 'Zee', sector: 'FMCG Dairy Ads', accent: '#f97316', monogram: 'ZEE', domain: 'kalbenutritionals.com' },
+  { id: 'grandairy', name: 'Grandairy', sector: 'FMCG Dairy Ads', accent: '#22c55e', monogram: 'GD' },
+  { id: 'hydrococo', name: 'Hydro Coco Active', sector: 'Beverage Ads', accent: '#06b6d4', monogram: 'HC', domain: 'hydrococo.com' },
+  { id: 'slasi', name: 'Sla-Si', sector: 'FMCG Beverage Ads', accent: '#8b5cf6', monogram: 'SLS', domain: 'kalbenutritionals.com' },
+  { id: 'komixherbal', name: 'Komix Herbal', sector: 'Pharma CPAS', accent: '#10b981', monogram: 'KH' },
+  { id: 'femmyfyber', name: 'Femmy Fyber', sector: 'Wellness CPAS', accent: '#ec4899', monogram: 'FF' },
 ];
 
 export const RESULT_CARDS: ResultCard[] = [
@@ -338,6 +351,128 @@ export const RESULT_CARDS: ResultCard[] = [
         ],
       },
       tools: ['Ahrefs', 'SEMrush', 'Google Search Console', 'Google Analytics'],
+    },
+  },
+  {
+    id: 'alliance-dental-ads',
+    client: 'Alliance Dental Surgery',
+    channel: 'Google & Meta Ads',
+    accentColor: 'blue',
+    heroMetric: '1,328.5',
+    headline: {
+      en: 'Google conversions at SGD 5.95/conv',
+      id: 'Konversi Google dengan biaya SGD 5,95/konv',
+    },
+    metrics: [
+      { value: 'SGD 5.95', label: { en: 'Cost / conv', id: 'Biaya / konv' } },
+      { value: '950 Leads', label: { en: 'Meta lifetime', id: 'Leads Meta' } },
+      { value: '<$20 CPL', label: { en: 'Meta lead cost', id: 'CPL Meta' } },
+      { value: '614K+', label: { en: 'Meta impressions', id: 'Impresi Meta' } },
+    ],
+    period: 'Singapore · Dental',
+    proof: {
+      goal: {
+        en: 'Grow patient demand for dental implant and orthodontic procedures in Singapore without wasting ad spend on low-intent clicks.',
+        id: 'Meningkatkan permintaan pasien untuk layanan implan gigi dan ortodontik di Singapura tanpa membuang anggaran pada klik berniat rendah.',
+      },
+      actions: {
+        en: [
+          'Launched dedicated Google Search "New Dental Implants Camp" powered by Maximize Conversions bidding.',
+          'Ran Meta on-Facebook lead generation forms segmented by "Dental Implant $1888" and "Orthodontics & Braces".',
+          'Delivered 1,328.50 conversions in 1 month on Google plus 950 lifetime Meta leads at under $20 CPL ($18,922.26 total spend).',
+        ],
+        id: [
+          'Meluncurkan Google Search khusus "New Dental Implants Camp" dengan strategi bidding Maximize Conversions.',
+          'Menjalankan Meta Lead Generation form tersegmentasi untuk paket "Dental Implant $1888" dan "Orthodontics & Braces".',
+          'Menghasilkan 1.328,50 konversi dalam 1 bulan di Google serta 950 leads seumur hidup di Meta dengan CPL di bawah $20 ($18.922,26 total belanja).',
+        ],
+      },
+      tools: ['Google Ads', 'Maximize Conversions', 'Meta Lead Forms'],
+    },
+  },
+  {
+    id: 'grandairy-social',
+    client: 'Grandairy',
+    channel: 'Meta & TikTok Ads',
+    accentColor: 'emerald',
+    heroMetric: '9.4M',
+    headline: {
+      en: 'Meta impressions & 4.44M TikTok views',
+      id: 'Impresi Meta & 4,44 juta views TikTok',
+    },
+    metrics: [
+      { value: '+47% KPI', label: { en: 'Meta reach beat', id: 'Lampaui KPI Meta' } },
+      { value: '2,063', label: { en: 'Meta followers (+106%)', id: 'Followers Meta (+106%)' } },
+      { value: '4.44M', label: { en: 'TikTok views (+173%)', id: 'Views TikTok (+173%)' } },
+      { value: '3,188', label: { en: 'TikTok followers (+28%)', id: 'Followers TikTok (+28%)' } },
+    ],
+    period: '12-Month Contract',
+    proofImage: '/assets/portfolio/grandairy-canva.png',
+    proofCaption: {
+      en: 'Meta Ads Manager & TikTok Ads Manager dashboard proof (Aug 2026)',
+      id: 'Bukti dashboard Meta Ads Manager & TikTok Ads Manager (Agu 2026)',
+    },
+    proof: {
+      goal: {
+        en: 'Maintain continuous full-funnel awareness, engagement, and follower acquisition across Instagram and TikTok over a 12-month FMCG contract.',
+        id: 'Menjaga pertumbuhan awareness, engagement, dan akuisisi pengikut secara konsisten di Instagram dan TikTok sepanjang kontrak FMCG 12 bulan.',
+      },
+      actions: {
+        en: [
+          'Executed multi-objective Meta Ads spanning awareness, traffic, and engagement optimization.',
+          'Scaled TikTok Reach, Video Views, and Follow campaigns in parallel with monthly KPI pacing.',
+          'Beat every August KPI target: +47% Meta impressions, +106% Meta followers, +173% TikTok video views, and +28% TikTok followers.',
+        ],
+        id: [
+          'Mengeksekusi Meta Ads multi-objektif mencakup optimasi awareness, traffic, dan engagement.',
+          'Mengembangkan kampanye TikTok Reach, Video Views, dan Follow secara paralel mengikuti KPI bulanan.',
+          'Melampaui seluruh target KPI Agustus: +47% impresi Meta, +106% pengikut Meta, +173% video views TikTok, dan +28% pengikut TikTok.',
+        ],
+      },
+      tools: ['Meta Ads Manager', 'TikTok Ads Manager', 'Multi-Objective Funnels'],
+    },
+  },
+  {
+    id: 'komix-herbal-cpas',
+    client: 'Komix Herbal',
+    channel: 'Shopee CPAS',
+    accentColor: 'orange',
+    heroMetric: '2.57',
+    heroSuffix: '×',
+    headline: {
+      en: 'Blended ROAS (5.11× top creative)',
+      id: 'ROAS gabungan (5,11× kreatif terbaik)',
+    },
+    metrics: [
+      { value: 'Rp17.96M', label: { en: 'Purchase value', id: 'Nilai pembelian' } },
+      { value: '210', label: { en: 'Shopee orders', id: 'Pesanan Shopee' } },
+      { value: '5.11×', label: { en: 'Best creative ROAS', id: 'ROAS kreatif terbaik' } },
+      { value: 'Rp7.00M', label: { en: 'Ad spend', id: 'Belanja iklan' } },
+    ],
+    period: 'Potek Dance Fest · 1 Mo',
+    proofImage: '/assets/portfolio/komix-herbal-canva.png',
+    proofCaption: {
+      en: 'Meta Ads Shopee CPAS dashboard & winning creative assets',
+      id: 'Dashboard Meta Ads Shopee CPAS & materi kreatif pemenang',
+    },
+    proof: {
+      goal: {
+        en: 'Beat a 2.00× ROAS benchmark for the Komix Herbal Potek Rp109K Shopee bundle campaign (with free Grand Final POTEK Dance Fest 2026 ticket).',
+        id: 'Melampaui target ROAS 2,00× untuk kampanye bundling Shopee Komix Herbal Potek Rp109 ribu (berhadiah tiket Grand Final POTEK Dance Fest 2026).',
+      },
+      actions: {
+        en: [
+          'Built a two-layer audience funnel combining broad cold interests with Add-to-Cart remarketing (age 21–45, Yogyakarta).',
+          'Ran multi-creative A/B testing where the top-performing bundle creative reached 5.11× ROAS.',
+          'Converted Rp7M ad spend into 210 Shopee purchases worth Rp17.96M (2.57× blended ROAS).',
+        ],
+        id: [
+          'Membangun funnel audiens dua lapis yang menggabungkan broad cold interest dengan remarketing Add-to-Cart (usia 21–45, Yogyakarta).',
+          'Menjalankan A/B testing multi-kreatif dengan performa kreatif terbaik mencapai ROAS 5,11×.',
+          'Mengubah anggaran iklan Rp7 juta menjadi 210 pembelian Shopee senilai Rp17,96 juta (ROAS gabungan 2,57×).',
+        ],
+      },
+      tools: ['Meta Ads Manager', 'Shopee CPAS', 'Creative A/B Testing'],
     },
   },
 ];
@@ -852,6 +987,351 @@ export const WORK_ITEMS: WorkItem[] = [
     ],
     tools: ['Ahrefs', 'SEMrush', 'WordPress', 'Google Search Console'],
   },
+  {
+    id: 'work-twc-dental',
+    client: 'TWC Dental Clinic',
+    channel: 'Google Ads',
+    category: 'paid-media',
+    badge: 'GOOGLE ADS',
+    accentColor: 'blue',
+    title: {
+      en: '337 conversions across Search & Brand',
+      id: '337 konversi di kampanye Search & Brand',
+    },
+    summary: {
+      en: 'Managed 11 months of Singapore dental Search & Brand campaigns using Maximize Conversions while protecting rank share.',
+      id: 'Mengelola kampanye Google Search & Brand klinik gigi Singapura selama 11 bulan dengan Maximize Conversions sambil menjaga impression share.',
+    },
+    highlight: '8,037 clicks · 337 conv · SGD 34.78/conv Brand',
+    goal: {
+      en: 'Capture high-intent dental appointments in Singapore while minimizing impression share lost to ad rank (67.98% Search / 44.91% Brand).',
+      id: 'Menangkap janji temu klinik gigi berintensitas tinggi di Singapura sembari menekan hilangnya impression share akibat peringkat iklan.',
+    },
+    actions: {
+      en: [
+        'Separated high-intent Broad Search and Brand Defense campaigns under Maximize Conversions.',
+        'Continuously tuned optimization score, keyword bids, and conversion rate across 11 months.',
+      ],
+      id: [
+        'Memisahkan kampanye Broad Search berintensitas tinggi dan Brand Defense dengan bidding Maximize Conversions.',
+        'Mengoptimalkan optimization score, bid kata kunci, dan conversion rate secara berkala selama 11 bulan.',
+      ],
+    },
+    results: [
+      'Clicks: 8,037 | Impressions: 166,143',
+      'Total Conversions: 337 (11 Months)',
+      'Blended Spend: SGD 14,418.08',
+      'CPA: SGD 34.78/conv (Brand) vs SGD 46.97/conv (Search)',
+    ],
+    tools: ['Google Ads', 'Maximize Conversions', 'Search & Brand SEM'],
+  },
+  {
+    id: 'work-alliance-dental',
+    client: 'Alliance Dental Surgery',
+    channel: 'Google Ads & Meta Ads',
+    category: 'paid-media',
+    badge: 'SG DENTAL',
+    accentColor: 'emerald',
+    title: {
+      en: '1,328.5 Google conv & 950 Meta implant leads',
+      id: '1.328,5 konversi Google & 950 leads Meta implan',
+    },
+    summary: {
+      en: 'Scaled Singapore dental implant demand via Google Maximize Conversions and segmented Meta instant lead forms.',
+      id: 'Meningkatkan permintaan implan gigi di Singapura melalui Google Maximize Conversions dan formulir lead instan Meta yang tersegmentasi.',
+    },
+    highlight: '1,328.5 conv at SGD 5.95 · 950 Meta leads (<$20 CPL)',
+    goal: {
+      en: 'Scale qualified dental implant and braces inquiries without wasting spend on low-intent clicks.',
+      id: 'Meningkatkan inquiry pasien implan gigi dan behel berkualitas tanpa pemborosan anggaran iklan.',
+    },
+    actions: {
+      en: [
+        'Ran dedicated Google Search "New Dental Implants Camp" under Maximize Conversions.',
+        'Built Meta on-Facebook lead forms for "Dental Implant $1888" and "Orthodontics & Braces".',
+      ],
+      id: [
+        'Menjalankan kampanye Google Search khusus "New Dental Implants Camp" dengan Maximize Conversions.',
+        'Membangun formulir lead on-Facebook untuk segmen "Dental Implant $1888" dan "Orthodontics & Braces".',
+      ],
+    },
+    results: [
+      'Google Ads (1 Month): 1,328.50 conversions at SGD 5.95/conv',
+      'Meta Ads (Lifetime): 950 leads at <$20 CPL',
+      'Meta Spend: $18,922.26 | Impressions: 614,060',
+    ],
+    tools: ['Google Ads', 'Meta Lead Forms', 'Singapore Market'],
+  },
+  {
+    id: 'work-wellness-dental',
+    client: 'Wellness Dental Studio',
+    channel: 'Google Ads & Meta Ads',
+    category: 'paid-media',
+    badge: 'SG DENTAL',
+    accentColor: 'purple',
+    title: {
+      en: '109 Google conv & 186 Meta leads in 1 mo',
+      id: '109 konversi Google & 186 leads Meta dalam 1 bln',
+    },
+    summary: {
+      en: 'Multi-service Singapore dental lead generation across WhatsApp and lead forms with $5.43 promo CPL.',
+      id: 'Akuisisi pasien klinik gigi Singapura multi-layanan melalui WhatsApp dan lead form dengan CPL promo $5,43.',
+    },
+    highlight: 'SGD 15.25 Google CPA · $5.43/lead Meta $70 Promo',
+    goal: {
+      en: 'Generate consistent inquiries across Full Mouth Rehabilitation, Implants, and Screening while cutting inefficient spend.',
+      id: 'Menghasilkan inquiry pasien yang stabil di berbagai layanan klinik gigi sembari menjaga CPA tetap rendah.',
+    },
+    actions: {
+      en: [
+        'Managed 3 months of Google Search (Maximize Conversions) paired with 9 segmented Meta campaigns.',
+        'Reallocated budget away from underperforming Teeth Whitening & Braces Student packages toward the $70 Special Access Promo.',
+      ],
+      id: [
+        'Mengelola Google Search selama 3 bulan (Maximize Conversions) bersama 9 kampanye Meta tersegmentasi.',
+        'Mengalihkan anggaran dari paket yang kurang efisien ke $70 Special Access Promo melalui WhatsApp dan lead forms.',
+      ],
+    },
+    results: [
+      'Google Ads (3 Months): 109 conversions at SGD 15.25/conv',
+      'Meta Ads (1 Month): 186 patient leads from $2,560.31 spend',
+      'Top Meta Offer ($70 Special Access Promo): $5.43 / result',
+    ],
+    tools: ['Google Ads', 'Meta Ads Manager', 'WhatsApp & Lead Forms'],
+  },
+  {
+    id: 'work-zee',
+    client: 'Zee',
+    channel: 'Meta Ads & TikTok Ads',
+    category: 'paid-media',
+    badge: 'SOCIAL ADS',
+    accentColor: 'orange',
+    title: {
+      en: '5.31M Meta impressions & 3.13M TikTok views',
+      id: '5,31 juta impresi Meta & 3,13 juta views TikTok',
+    },
+    summary: {
+      en: '12-month paid social contract scaling Instagram reach and TikTok video views + follower growth well past KPI.',
+      id: 'Kontrak paid social 12 bulan untuk memperluas jangkauan Instagram serta views dan pertumbuhan pengikut TikTok melampaui KPI.',
+    },
+    highlight: 'Meta 145% KPI · TikTok 220% Views · 2,574 Follows',
+    goal: {
+      en: 'Increase Instagram and TikTok brand visibility while delivering sustained monthly follower growth over a 1-year contract.',
+      id: 'Meningkatkan visibilitas merek di Instagram dan TikTok beserta pertumbuhan pengikut bulanan selama kontrak 1 tahun.',
+    },
+    actions: {
+      en: [
+        'Structured separate Meta Awareness, Traffic, and Engagement campaigns.',
+        'Executed parallel TikTok Reach and Follow campaigns optimized against monthly KPIs.',
+      ],
+      id: [
+        'Menyusun kampanye Meta Awareness, Traffic, dan Engagement secara terpisah.',
+        'Menjalankan kampanye TikTok Reach dan Follow secara paralel sesuai target KPI bulanan.',
+      ],
+    },
+    results: [
+      'Meta Impressions (June 2026): 5.31M (145% of target)',
+      'TikTok Video Views: 3.13M (220% of target)',
+      'TikTok Paid Follows: 2,574 (129% of target)',
+    ],
+    tools: ['Meta Ads Manager', 'TikTok Ads Manager'],
+  },
+  {
+    id: 'work-grandairy',
+    client: 'Grandairy',
+    channel: 'Meta Ads & TikTok Ads',
+    category: 'paid-media',
+    badge: 'SOCIAL ADS',
+    accentColor: 'emerald',
+    title: {
+      en: '9.4M Meta impressions & 4.44M TikTok views',
+      id: '9,4 juta impresi Meta & 4,44 juta views TikTok',
+    },
+    summary: {
+      en: 'Year-long dual-platform FMCG dairy growth engine hitting +47% to +173% above August KPI benchmarks.',
+      id: 'Strategi pertumbuhan paid media dua platform selama setahun untuk merek susu FMCG dengan capaian +47% hingga +173% di atas KPI.',
+    },
+    highlight: 'Meta 9.4M (+47%) · TikTok 4.44M (+173%) · 5,251 Follows',
+    proofImage: '/assets/portfolio/grandairy-canva.png',
+    proofCaption: {
+      en: 'Meta Ads Manager & TikTok Ads Manager dashboard proof (Aug 2026)',
+      id: 'Bukti dashboard Meta Ads Manager & TikTok Ads Manager (Agu 2026)',
+    },
+    goal: {
+      en: 'Sustain efficient cross-platform awareness, views, and follower acquisition throughout a 12-month agency retainer.',
+      id: 'Menjaga efisiensi awareness, views, dan akuisisi pengikut lintas platform sepanjang kontrak agensi 12 bulan.',
+    },
+    actions: {
+      en: [
+        'Deployed multi-objective Meta campaigns (awareness, traffic, engagement).',
+        'Managed TikTok reach, video view, and follower acquisition campaigns in sync with monthly targets.',
+      ],
+      id: [
+        'Menjalankan kampanye Meta multi-objektif (awareness, traffic, engagement).',
+        'Mengelola kampanye TikTok reach, video views, dan akuisisi followers selaras dengan target bulanan.',
+      ],
+    },
+    results: [
+      'Meta Impressions (August): 9.4M (+47% vs KPI)',
+      'Meta Followers: 2,063 (+106% vs KPI)',
+      'TikTok Video Views: 4.44M (+173% vs KPI)',
+      'TikTok Followers: 3,188 (+28% vs KPI)',
+    ],
+    tools: ['Meta Ads Manager', 'TikTok Ads Manager'],
+  },
+  {
+    id: 'work-hydro-coco',
+    client: 'Hydro Coco Active',
+    channel: 'Meta Ads',
+    category: 'paid-media',
+    badge: 'AWARENESS',
+    accentColor: 'blue',
+    title: {
+      en: '1.04M impressions (174.5% of KPI) at Rp1,433 CPM',
+      id: '1,04 juta impresi (174,5% KPI) pada CPM Rp1.433',
+    },
+    summary: {
+      en: '5-month Meta Awareness optimization surpassing the 600K monthly impression target by +447K.',
+      id: 'Optimasi Meta Awareness selama 5 bulan yang melampaui target 600 ribu impresi bulanan hingga +447 ribu impresi.',
+    },
+    highlight: '1,047,033 Impressions · 174.5% KPI · Rp1,433 CPM',
+    goal: {
+      en: 'Surpass the 600,000 monthly impression KPI for Hydro Coco Active at ultra-efficient CPM.',
+      id: 'Melampaui target 600.000 impresi bulanan untuk Hydro Coco Active dengan CPM yang sangat efisien.',
+    },
+    actions: {
+      en: [
+        'Optimized Meta Awareness delivery across audience reach, clicks, and frequency pacing.',
+        'Monitored CPM efficiency daily across the 5-month contract.',
+      ],
+      id: [
+        'Mengoptimalkan distribusi Meta Awareness pada jangkauan audiens, klik, dan pengaturan frekuensi.',
+        'Memantau efisiensi CPM setiap hari sepanjang kontrak 5 bulan.',
+      ],
+    },
+    results: [
+      'Dec 2025 Impressions: 1,047,033 (174.5% of 600K KPI)',
+      'Volume Above Target: +447,033 impressions',
+      'CPM: Rp1,433',
+    ],
+    tools: ['Meta Ads Manager', 'Awareness Optimization'],
+  },
+  {
+    id: 'work-slasi',
+    client: 'Sla-Si',
+    channel: 'Meta Ads & TikTok Ads',
+    category: 'paid-media',
+    badge: 'SOCIAL ADS',
+    accentColor: 'purple',
+    title: {
+      en: 'Beat Meta & TikTok awareness + follower KPIs',
+      id: 'Lampaui KPI awareness & followers Meta & TikTok',
+    },
+    summary: {
+      en: '12-month paid media execution beating monthly benchmarks across 3.66M Meta impressions and TikTok views/follows.',
+      id: 'Eksekusi paid media 12 bulan yang melampaui benchmark bulanan untuk impresi Meta serta views dan followers TikTok.',
+    },
+    highlight: '5.31M Meta Impr (145%) · 3.13M TikTok Views (220%)',
+    goal: {
+      en: 'Exceed monthly KPIs of 3.66M Meta impressions, 300 Meta follows, 1.425M TikTok views, and 2,000 TikTok follows.',
+      id: 'Melampaui KPI bulanan 3,66 juta impresi Meta, 300 follow Meta, 1,425 juta views TikTok, dan 2.000 follow TikTok.',
+    },
+    actions: {
+      en: [
+        'Ran segmented Meta Awareness, Traffic, and Engagement funnels alongside TikTok Reach & Follow campaigns.',
+        'Rebalanced daily budget across high-efficiency placements to overshoot every KPI tier.',
+      ],
+      id: [
+        'Menjalankan funnel Meta Awareness, Traffic, dan Engagement bersama kampanye TikTok Reach & Follow.',
+        'Menyeimbangkan anggaran harian ke placement berefisiensi tinggi hingga melampaui seluruh target KPI.',
+      ],
+    },
+    results: [
+      'Meta Impressions (June 2026): 5.31M (145% of 3.66M target)',
+      'TikTok Video Views: 3.13M (220% of 1.425M target)',
+      'TikTok Paid Follows: 2,574 (129% of 2,000 target)',
+    ],
+    tools: ['Meta Ads Manager', 'TikTok Ads Manager'],
+  },
+  {
+    id: 'work-komix-herbal',
+    client: 'Komix Herbal',
+    channel: 'Shopee CPAS',
+    category: 'cpas',
+    badge: 'CPAS',
+    accentColor: 'emerald',
+    title: {
+      en: '2.57× ROAS & 210 orders on Potek bundle',
+      id: 'ROAS 2,57× & 210 pesanan bundling Potek',
+    },
+    summary: {
+      en: 'Shopee CPAS campaign pairing broad cold interest & ATC remarketing (age 21–45, Yogyakarta) with creative A/B testing.',
+      id: 'Kampanye Shopee CPAS memadukan audiens broad cold interest & remarketing ATC (usia 21–45, Yogyakarta) dengan A/B testing kreatif.',
+    },
+    highlight: '2.57× ROAS (5.11× top creative) · Rp17.96M sales',
+    proofImage: '/assets/portfolio/komix-herbal-canva.png',
+    proofCaption: {
+      en: 'Meta Ads Shopee CPAS dashboard & winning creative assets',
+      id: 'Dashboard Meta Ads Shopee CPAS & materi kreatif pemenang',
+    },
+    goal: {
+      en: 'Beat a 2.00× ROAS target for the Rp109K Komix Herbal Potek Shopee bundle (plus free POTEK Dance Fest 2026 ticket).',
+      id: 'Melampaui target ROAS 2,00× untuk paket bundling Shopee Komix Herbal Potek Rp109 ribu (bonus tiket POTEK Dance Fest 2026).',
+    },
+    actions: {
+      en: [
+        'Built two-layer audience targeting: broad cold interests + Add-to-Cart remarketing (age 21–45 in Yogyakarta).',
+        'Executed multi-creative A/B testing, scaling the winning ad creative to 5.11× ROAS.',
+      ],
+      id: [
+        'Membangun targeting dua lapis: broad cold interest + remarketing Add-to-Cart (usia 21–45 di Yogyakarta).',
+        'Menjalankan A/B testing multi-kreatif dengan kreatif terbaik mencapai ROAS 5,11×.',
+      ],
+    },
+    results: [
+      'Spend: Rp7,000,000 -> Purchase Value: Rp17,960,000',
+      'Purchases: 210 orders | Blended ROAS: 2.57× (target 2.00×)',
+      'Top Creative ROAS: 5.11×',
+    ],
+    tools: ['Meta Ads Manager', 'Shopee CPAS', 'Creative A/B Testing'],
+  },
+  {
+    id: 'work-femmy-fyber',
+    client: 'Femmy Fyber',
+    channel: 'Shopee CPAS',
+    category: 'cpas',
+    badge: 'CPAS',
+    accentColor: 'rose',
+    title: {
+      en: '2,110 clicks (211% KPI) & 1.93× ROAS',
+      id: '2.110 klik (211% KPI) & ROAS 1,93×',
+    },
+    summary: {
+      en: 'Double Date August 2025 Shopee CPAS sprint maximizing traffic efficiency and marketplace sales on a Rp5M budget.',
+      id: 'Kampanye Double Date Agustus 2025 Shopee CPAS yang memaksimalkan efisiensi trafik dan penjualan pada anggaran Rp5 juta.',
+    },
+    highlight: '2,110 Link Clicks (211% KPI) · 1.93× ROAS',
+    goal: {
+      en: 'Maximize Shopee traffic and Double Date sales efficiency within a tight Rp5M monthly budget.',
+      id: 'Memaksimalkan trafik Shopee dan efisiensi penjualan Double Date dengan anggaran terbatas Rp5 juta.',
+    },
+    actions: {
+      en: [
+        'Focused Shopee CPAS budget on high-CTR placements and responsive audience segments.',
+        'Doubled the 1,000 link-click KPI during the August 2025 Double Date promo.',
+      ],
+      id: [
+        'Memfokuskan anggaran Shopee CPAS pada placement ber-CTR tinggi dan audiens responsif.',
+        'Melipatgandakan target 1.000 link click selama promo Double Date Agustus 2025.',
+      ],
+    },
+    results: [
+      'Link Clicks: 2,110 (211% of 1,000 KPI)',
+      'Ad Spend: Rp5,000,000 -> Purchase Value: Rp9,630,000',
+      'ROAS: 1.93×',
+    ],
+    tools: ['Meta Ads Manager', 'Shopee CPAS'],
+  },
 ];
 
 export const EXPERIENCES: ExperienceItem[] = [
@@ -1069,6 +1549,17 @@ export const SKILLS_LIST = [
   'Looker Studio',
 ];
 
+export const BRAND_PREVIEW_LIMIT = 8;
+
+export function getVisibleBrands(
+  brands: BrandItem[],
+  expanded: boolean,
+  limit = BRAND_PREVIEW_LIMIT
+): BrandItem[] {
+  if (expanded || brands.length <= limit) return brands;
+  return brands.slice(0, limit);
+}
+
 export function filterWorkItems(items: WorkItem[], category: WorkCategory): WorkItem[] {
   if (category === 'all') return items;
   return items.filter((item) => item.category === category);
@@ -1080,6 +1571,16 @@ export function getWorkCategoryCounts(items: WorkItem[]): Record<WorkCategory, n
     cpas: items.filter((i) => i.category === 'cpas').length,
     'paid-media': items.filter((i) => i.category === 'paid-media').length,
     seo: items.filter((i) => i.category === 'seo').length,
+  };
+}
+
+export function splitFeaturedWorkItems(items: WorkItem[]): {
+  featured: WorkItem[];
+  standard: WorkItem[];
+} {
+  return {
+    featured: items.filter((item) => Boolean(item.proofImage)),
+    standard: items.filter((item) => !item.proofImage),
   };
 }
 
@@ -1107,6 +1608,12 @@ export const UI_COPY: Record<
       kpi4Desc: string;
     };
     brandsTitle: string;
+    brands: {
+      totalLabel: string;
+      showMore: string;
+      showLess: string;
+      backToListTop: string;
+    };
     about: {
       kicker: string;
       title: string;
@@ -1123,6 +1630,8 @@ export const UI_COPY: Record<
       title: string;
       subtitle: string;
       viewProof: string;
+      slideProofBadge: string;
+      zoomHint: string;
       footnote: string;
     };
     skills: {
@@ -1134,6 +1643,9 @@ export const UI_COPY: Record<
       kicker: string;
       title: string;
       subtitle: string;
+      featuredLabel: string;
+      featuredHint: string;
+      inspectCase: string;
       tabs: Record<WorkCategory, string>;
       showMore: string;
       showLess: string;
@@ -1188,6 +1700,12 @@ export const UI_COPY: Record<
       kpi4Desc: 'organic & direct traffic lift (Daihatsu Indonesia)',
     },
     brandsTitle: "Brands I've worked with",
+    brands: {
+      totalLabel: 'Total Brands',
+      showMore: 'Show more brands',
+      showLess: 'Show less',
+      backToListTop: 'Back to top of list',
+    },
     about: {
       kicker: 'Player profile',
       title: 'The marketer behind the data',
@@ -1204,7 +1722,9 @@ export const UI_COPY: Record<
       title: 'Results that moved the needle',
       subtitle: 'Verified campaign metrics from agency dashboards. Click "View proof" for the full breakdown.',
       viewProof: 'View proof →',
-      footnote: 'Figures reflect actual campaign performance reported in Meta Ads Manager, Google Ads, and Google Analytics.',
+      slideProofBadge: 'Slide proof',
+      zoomHint: 'Click screenshot to zoom',
+      footnote: 'Figures reflect actual campaign performance reported in Meta Ads Manager, Google Ads, TikTok Ads, and Google Analytics.',
     },
     skills: {
       kicker: 'Abilities',
@@ -1215,6 +1735,9 @@ export const UI_COPY: Record<
       kicker: 'Battle archive',
       title: 'Selected work',
       subtitle: 'Deduplicated client case studies across CPAS, Paid Media, and SEO. Click any card for details.',
+      featuredLabel: 'Featured portfolio samples · Dashboard screenshots',
+      featuredHint: 'Click screenshot to inspect full-size',
+      inspectCase: 'Inspect case study →',
       tabs: {
         all: 'All',
         cpas: 'CPAS & E-Commerce',
@@ -1273,6 +1796,12 @@ export const UI_COPY: Record<
       kpi4Desc: 'kenaikan trafik organik & langsung (Daihatsu)',
     },
     brandsTitle: 'Brand yang pernah saya tangani',
+    brands: {
+      totalLabel: 'Total Brand',
+      showMore: 'Lihat selengkapnya',
+      showLess: 'Tampilkan lebih sedikit',
+      backToListTop: 'Ke atas daftar brand',
+    },
     about: {
       kicker: 'Profil pemain',
       title: 'Marketer di balik data',
@@ -1289,7 +1818,9 @@ export const UI_COPY: Record<
       title: 'Hasil yang berdampak nyata',
       subtitle: 'Metrik kampanye terverifikasi dari dashboard agensi. Klik "Lihat detail" untuk rincian lengkap.',
       viewProof: 'Lihat detail →',
-      footnote: 'Angka mencerminkan performa aktual yang tercatat di Meta Ads Manager, Google Ads, dan Google Analytics.',
+      slideProofBadge: 'Bukti slide',
+      zoomHint: 'Klik gambar untuk perbesar',
+      footnote: 'Angka mencerminkan performa aktual yang tercatat di Meta Ads Manager, Google Ads, TikTok Ads, dan Google Analytics.',
     },
     skills: {
       kicker: 'Kemampuan',
@@ -1300,6 +1831,9 @@ export const UI_COPY: Record<
       kicker: 'Arsip kampanye',
       title: 'Karya pilihan',
       subtitle: 'Studi kasus klien tanpa duplikasi di CPAS, Paid Media, dan SEO. Klik kartu untuk melihat detail.',
+      featuredLabel: 'Sampel portofolio pilihan · Bukti screenshot dashboard',
+      featuredHint: 'Klik gambar untuk melihat ukuran penuh',
+      inspectCase: 'Lihat studi kasus →',
       tabs: {
         all: 'Semua',
         cpas: 'CPAS & E-Commerce',
